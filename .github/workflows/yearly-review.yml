@@ -1,5 +1,4 @@
 
-```yaml
 name: 年终盘点
 
 on:
@@ -89,4 +88,4 @@ jobs:
           else
             echo "No Manbo output changes"
           fi
-```
+
