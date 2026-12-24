@@ -54,7 +54,7 @@ OUTPUT_DIR = os.path.join(ROOT, "output")
 
 INPUT_FILE = os.path.join(
     DATA_DIR,
-    "猫耳在播剧id（跑程序版）.xlsx"
+    "26年年终统计猫耳篇.xlsx"
 )
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -67,7 +67,7 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 TZ = pytz.timezone("Asia/Shanghai")
 NOW = datetime.now(TZ)
 
-OUTPUT_NAME = f"猫耳周数据{NOW.strftime('%m%d')}.csv"
+OUTPUT_NAME = f"26年年终统计猫耳篇{NOW.strftime('%m%d')}.csv"
 OUTPUT_FILE = os.path.join(
     OUTPUT_DIR,
     OUTPUT_NAME
