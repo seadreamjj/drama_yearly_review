@@ -1,0 +1,33 @@
+name: 年终盘点
+
+on:
+  schedule:
+    - cron: '0 16 31 12 *'
+
+  # 允许手动测试
+  workflow_dispatch:
+
+jobs:
+  yearly-review:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安装依赖
+        run: |
+          pip install -r requirements.txt
+
+      - name: 执行年终盘点
+        run: |
+          python yearly_review.py
+
+      - name: 保存生成的数据
+        run: |
+          echo "年终盘点执行完成"
