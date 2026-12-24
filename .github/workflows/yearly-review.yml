@@ -1,10 +1,9 @@
-
 name: 年终盘点
 
 on:
   schedule:
     # 北京时间每年1月1日 00:00
-    - cron: '0 16 24 12 *'
+    - cron: '0 10 25 12 *'
 
   # 支持手动触发
   workflow_dispatch:
@@ -14,9 +13,9 @@ permissions:
 
 jobs:
 
-  # ==============================
-  # 猫耳数据
-  # ==============================
+  # ==========================================
+  # 猫耳数据采集
+  # ==========================================
   fetch-maoer:
     name: 猫耳数据采集
     runs-on: ubuntu-latest
@@ -24,6 +23,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -43,25 +44,33 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add output/
+
           if ! git diff --cached --quiet; then
             git commit -m "Update Maoer yearly review data"
-            git push
+            git pull --rebase origin main
+            git push origin main
           else
             echo "No Maoer output changes"
           fi
 
 
-  # ==============================
-  # 漫播数据
-  # ==============================
+  # ==========================================
+  # 漫播数据采集
+  # ==========================================
   fetch-manbo:
     name: 漫播数据采集
     runs-on: ubuntu-latest
 
+    # 等待猫耳 Job 完成
+    needs: fetch-maoer
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -81,11 +90,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add output/
+
           if ! git diff --cached --quiet; then
             git commit -m "Update Manbo yearly review data"
-            git push
+            git pull --rebase origin main
+            git push origin main
           else
             echo "No Manbo output changes"
           fi
-
