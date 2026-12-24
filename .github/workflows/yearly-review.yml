@@ -2,7 +2,7 @@ name: 年终盘点
 
 on:
   schedule:
-    - cron: '0 16 31 12 *'
+    - cron: '0 16 24 12 *'
 
   # 允许手动测试
   workflow_dispatch:
