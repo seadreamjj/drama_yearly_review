@@ -4,7 +4,7 @@ name: 年终盘点
 on:
   schedule:
     # 北京时间每年1月1日 00:00
-    - cron: '0 16 31 12 *'
+    - cron: '0 16 24 12 *'
 
   # 支持手动触发
   workflow_dispatch:
