@@ -22,7 +22,7 @@ ROOT = os.path.dirname(
 INPUT_FILE = os.path.join(
     ROOT,
     "data",
-    "漫播临时周数据链接.xlsx"
+    "26年年终统计漫播.xlsx"
 )
 
 OUTPUT_DIR = os.path.join(
@@ -909,7 +909,7 @@ def main():
 
     output_path = os.path.join(
         OUTPUT_DIR,
-        f"漫播周数据{date_str}.csv"
+        f"26年年终统计漫播结果{date_str}.csv"
     )
 
     # utf-8-sig：
