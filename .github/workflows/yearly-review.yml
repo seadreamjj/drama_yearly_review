@@ -1,18 +1,25 @@
 
+```yaml
 name: 年终盘点
 
 on:
   schedule:
-    # 北京时间每年1月1日00:00
-    - cron: '0 16 24 12 *'
+    # 北京时间每年1月1日 00:00
+    - cron: '0 16 31 12 *'
 
+  # 支持手动触发
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  yearly-review:
+
+  # ==============================
+  # 猫耳数据
+  # ==============================
+  fetch-maoer:
+    name: 猫耳数据采集
     runs-on: ubuntu-latest
 
     steps:
@@ -25,28 +32,61 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
+        run: pip install -r requirements.txt
 
       - name: Create output directory
         run: mkdir -p output
 
       - name: Run Maoer
-        run: python fetch_maoer.py
+        run: python scripts/fetch_maoer.py
 
-      - name: Run Manbo
-        run: python fetch_manbo.py
-
-      - name: Commit output
+      - name: Commit Maoer output
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
           git add output/
-
           if ! git diff --cached --quiet; then
-            git commit -m "Update yearly review data"
+            git commit -m "Update Maoer yearly review data"
             git push
           else
-            echo "No output changes"
+            echo "No Maoer output changes"
           fi
+
+
+  # ==============================
+  # 漫播数据
+  # ==============================
+  fetch-manbo:
+    name: 漫播数据采集
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Create output directory
+        run: mkdir -p output
+
+      - name: Run Manbo
+        run: python scripts/fetch_manbo.py
+
+      - name: Commit Manbo output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Manbo yearly review data"
+            git push
+          else
+            echo "No Manbo output changes"
+          fi
+```
